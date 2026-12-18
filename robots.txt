@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://coach.zivraw.com/sitemap.xml

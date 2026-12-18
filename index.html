@@ -214,6 +214,7 @@ nav.tabs button{padding:8px 10px;font-size:13px}
   nav.tabs button{border:1px solid rgba(255,255,255,.2);border-radius:8px;text-align:left;margin:0;padding:9px 10px;white-space:normal}
   nav.tabs button[aria-selected="true"]{background:var(--gold);color:#132E48;border-color:var(--gold)}
 }
+.psec{border-top:1px solid var(--line);padding:14px 0 6px}.psec:first-child{border-top:0}.psec h3{margin:0 0 8px;font-size:16px}.psec.done h3::after{content:" \2713";color:var(--accent)}.psec .acc summary{font-size:14px}
 </style>
 
 </head>
@@ -254,7 +255,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="tab-today" hidden>
   <div class="panel hero"><h1 style="font-size:20px;line-height:1.3;margin:0 0 8px">Master SEO, Digital Marketing &amp; English Grammar. Get Interview Ready.</h1><h2 id="hero-h">Welcome</h2><p class="sub" id="hero-p"></p></div>
   <div class="panel" style="margin-top:22px"><h2>Choose a topic</h2><p class="sub">Tap a topic to open its questions and answers.</p><div class="tiles" id="tiles"></div></div>
-  <div class="panel" style="margin-top:22px" id="plan-panel"><h2>Today's tasks for every category</h2><p class="sub" id="plan-sub"></p><div class="grid2" id="today-plan"></div></div>
   <div class="panel" style="margin-top:22px">
     <div class="row" style="justify-content:space-between">
       <div><h2 id="today-title">Today's 10 questions</h2><p class="sub" id="today-date"></p></div>
@@ -267,10 +267,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="hint" style="margin:8px 0 0">First say your answer out loud, then reveal the model answer. If you understood it, tap "I know this". Not clear? Tap "Hinglish" on any card, or switch Hinglish on at the top. New questions appear every day at midnight.</p>
   </div>
   <div class="panel" id="today-list" style="margin-top:22px"></div>
-  <div class="panel" style="margin-top:22px">
-    <h2>Today's English</h2><p class="sub">Ten minutes a day. Speak, write, repeat.</p>
-    <div class="grid2" id="today-eng"></div>
-  </div>
+  <div class="panel" style="margin-top:22px" id="plan-panel"><h2>Today's practice: grammar, English, vocabulary and more</h2><p class="sub" id="plan-sub"></p><div id="today-plan"></div></div>
 </section>
 
 <!-- BANK -->
@@ -911,45 +908,62 @@ function renderToday(){
   $('#day-line').textContent=dayLine();
   TODAY_IDS=dailyIds();
   $('#today-list').innerHTML=TODAY_IDS.map(card).join('');
-  renderTodayEng();
   renderPlan();
   updateTodayBar();
 }
 var TENSES12=[['Present Simple','S + V1 (s/es)','I work every day.'],['Present Continuous','S + is/am/are + V-ing','I am working now.'],['Present Perfect','S + has/have + V3','I have finished the work.'],['Present Perfect Continuous','S + has/have been + V-ing','I have been working since morning.'],['Past Simple','S + V2','I worked yesterday.'],['Past Continuous','S + was/were + V-ing','I was working at five.'],['Past Perfect','S + had + V3','I had finished before he came.'],['Past Perfect Continuous','S + had been + V-ing','I had been working for two hours.'],['Future Simple','S + will + V1','I will work tomorrow.'],['Future Continuous','S + will be + V-ing','I will be working at five.'],['Future Perfect','S + will have + V3','I will have finished by Friday.'],['Future Perfect Continuous','S + will have been + V-ing','I will have been working for a year.']];
 function planDone(){S.plan=S.plan||{};var k=dkey();S.plan[k]=S.plan[k]||{};return S.plan[k]}
+function qa(q,a,say){return '<details class="acc"><summary>'+esc(q)+'</summary><div class="body">'+a+(say?'<div class="acts"><button class="btn sm ghost" data-say="'+esc(say)+'">Listen</button></div>':'')+'</div></details>'}
+function hiP(x){return x?'<p class="hint" style="margin:4px 0 0"><b>Hinglish:</b> '+esc(x)+'</p>':''}
 function renderPlan(){
   var el=$('#today-plan');if(!el)return;
-  var di=dayIndex(),cards=[];
-  function pick(arr,n,step){var o=[];for(var i=0;i<n;i++)o.push(arr[(di*(step||n)+i)%arr.length]);return o}
-  // 1 grammar
-  var gs=GSEGS.filter(function(s){return s[0]!=='quiz'&&s[0]!=='mistakes'});var gsg=gs[di%gs.length],tn=TENSES12[di%12],gi=GSEGS.indexOf(gsg)+1;
-  cards.push({id:'gr',tab:'grammar',t:'Grammar Lab',b:'<p style="margin:0 0 4px"><b>Study:</b> '+gi+'. '+esc(gsg[1])+'<br><span class="hint">'+esc(gsg[2])+'</span></p><p style="margin:0 0 4px"><b>Tense of the day:</b> '+esc(tn[0])+'<br><span class="hint">Formula: '+esc(tn[1])+'</span></p><p style="margin:0 0 4px">Example: <b>'+esc(tn[2])+'</b> <button class="btn sm ghost" data-say="'+esc(tn[2])+'">Listen</button></p><p class="hint" style="margin:0">Task: write 5 sentences about your day in this tense.</p>',btn:'Open Grammar Lab',seg:gsg[0]});
-  // 2 prepositions + need/want
-  var pp=pick(PRA,3,3),nwr=NW[di%2].rows[(di*2)%NW[di%2].rows.length];
-  cards.push({id:'pp',tab:'grammar',t:'Prepositions, Need and Want',b:pp.map(function(r){return '<p style="margin:0 0 4px"><b>'+esc(r[0])+'</b> ('+esc(r[1])+')<br><span class="hint">'+esc(r[2])+'</span></p>'}).join('')+'<p style="margin:6px 0 4px"><b>'+esc(nwr[0])+'</b><br><span class="hint">'+esc(nwr[1])+'</span></p><p class="hint" style="margin:0">Task: make one new sentence with each.</p>',btn:'Open Prepositions',seg:'preps'});
-  // 3 sentences
-  var ss=pick(EWT,5,5);
-  cards.push({id:'st',tab:'words',t:'Short daily sentences',b:'<p class="hint" style="margin:0 0 6px">Say each sentence in English first. Then open the answer.</p>'+ss.map(function(r){return '<details class="acc"><summary>'+esc(r[1])+'</summary><div class="body"><p style="margin:0 0 6px"><b>'+esc(r[2])+'</b> <span class="hint">('+esc(r[3])+')</span></p><button class="btn sm ghost" data-say="'+esc(r[2])+'">Listen</button></div></details>'}).join(''),btn:'Open English Words',mode:'sent'});
-  // 4 verb forms
-  var vs=pick(EWV,5,5);
-  cards.push({id:'vb',tab:'words',t:'Verb forms',b:vs.map(function(r){return '<p style="margin:0 0 4px"><b>'+esc(r[1])+' - '+esc(r[2])+' - '+esc(r[3])+' - '+esc(r[4])+'</b><br><span class="hint">'+esc(r[5])+'</span></p>'}).join('')+'<p class="hint" style="margin:6px 0 0">Task: write one present, one past and one future sentence with each verb.</p>',btn:'Open Verb forms',mode:'verbs'});
-  // 5 SEO vocabulary
-  var vl=[];VOC.forEach(function(s,i){if(i!==14)s[1].forEach(function(w){vl.push(w)})});var vw=pick(vl,5,5);
-  cards.push({id:'vc',tab:'vocab',t:'SEO vocabulary',b:vw.map(function(w){return '<p style="margin:0 0 4px"><b>'+esc(w[0])+'</b><br><span class="hint">'+esc(w[2])+'</span>'+(w[5]?'<br><code class="vf">'+esc(w[5])+'</code>':'')+'</p>'}).join('')+'<p class="hint" style="margin:6px 0 0">Task: explain each term in one line to a friend.</p>',btn:'Open SEO Vocabulary'});
-  // 6 tracking
-  var tl=[];TRK.forEach(function(s){s.it.forEach(function(x){tl.push([s,x])})});var tp=tl[di%tl.length];
-  cards.push({id:'tk',tab:'tracking',t:'Tracking (GTM)',b:'<p style="margin:0 0 4px"><b>'+esc(tp[1].h)+'</b><br><span class="hint">'+esc(tp[0].n)+'</span></p><p style="margin:0 0 4px">'+esc((tp[1].t||'').slice(0,200))+((tp[1].t||'').length>200?'...':'')+'</p><p class="hint" style="margin:0">Task: read this item fully, then explain it in your own words.</p>',btn:'Open Tracking',trk:tp[0].k});
-  // 7 interview kit
+  var di=dayIndex(),secs=[];
+  function pick(arr,n){var o=[];for(var i=0;i<n;i++)o.push(arr[(di*n+i)%arr.length]);return o}
+  // Grammar
+  var tk=Object.keys(GRX).filter(function(k){return k.indexOf('T|')===0}),tkey=tk[di%tk.length],tg=GRX[tkey],tname=tkey.slice(2),gi=0;
+  var gs=GSEGS.filter(function(s){return s[0]!=='quiz'&&s[0]!=='mistakes'}),gsg=gs[di%gs.length];
+  var gm=GRAMMAR[di%GRAMMAR.length],gmh=GRAMMAR_HI[di%GRAMMAR.length],pr=PRA[di%PRA.length],nwl=EWT.filter(function(r){return r[0]==='Need and want'}),nw=nwl[di%nwl.length];
+  var tex=tg.ex.slice(0,5);
+  var g='';
+  g+=qa('Tense of the day: '+tname+'. When do we use it? Give the form and examples.','<p style="margin:0 0 4px"><b>When:</b> '+esc(tg.r[0][1])+'</p>'+hiP(tg.r[0][2])+'<p style="margin:8px 0 4px"><b>Form:</b> '+esc(tg.r[5][1])+'</p>'+hiP(tg.r[5][2])+'<p style="margin:8px 0 4px"><b>Common mistake:</b> '+esc(tg.r[7][1])+'</p>'+tex.map(function(e){return '<div class="say"><p>'+esc(e[0])+'<em>'+esc(e[1])+'</em></p><button class="btn sm ghost" data-say="'+esc(e[0])+'">Listen</button></div>'}).join(''));
+  g+=qa('Correct this sentence: '+gm[0],'<p style="margin:0 0 4px">Correct: <b>'+esc(gm[1])+'</b></p><p class="hint" style="margin:0">'+esc(gm[2])+'</p>'+hiP(gmh),gm[1]);
+  g+=qa('Preposition: when do we use "'+pr[0]+'"? Make your own sentence.','<p style="margin:0 0 4px"><b>'+esc(pr[0])+'</b>: '+esc(pr[1])+'</p><p style="margin:0">Example: <b>'+esc(pr[2])+'</b></p>'+hiP(pr[3]),pr[2]);
+  g+=qa('Say in English: '+nw[1],'<p style="margin:0 0 4px"><b>'+esc(nw[2])+'</b></p><p class="hint" style="margin:0">Pattern: '+esc(nw[3])+'</p>',nw[2]);
+  g+='<p class="hint" style="margin:8px 0 0">Also study today: <b>'+(GSEGS.indexOf(gsg)+1)+'. '+esc(gsg[1])+'</b>. '+esc(gsg[2])+'</p>';
+  secs.push({id:'gr',tab:'grammar',seg:gsg[0],t:'Grammar Lab',b:g,btn:'Open Grammar Lab'});
+  // Sentences
+  var ss=pick(EWT,6),s='';
+  ss.forEach(function(r){s+=qa('Say in English: '+r[1],'<p style="margin:0 0 4px"><b>'+esc(r[2])+'</b></p><p class="hint" style="margin:0">'+esc(r[3])+'</p>',r[2])});
+  secs.push({id:'st',tab:'words',mode:'sent',t:'Short daily sentences',b:s,btn:'Open all sentences'});
+  // Verbs
+  var vs=pick(EWV,4),v='';
+  vs.forEach(function(r){var o=r[6]?' '+r[6]:'';v+=qa('Verb: '+r[1]+' ('+r[5]+'). Say V2, V3 and V-ing, then make sentences.','<p style="margin:0 0 4px"><b>V1 '+esc(r[1])+' | V2 '+esc(r[2])+' | V3 '+esc(r[3])+' | V-ing '+esc(r[4])+'</b></p><p style="margin:0">Present: I '+esc(r[1]+o)+'.<br>Past: I '+esc(r[2]+o)+' yesterday.<br>Future: I will '+esc(r[1]+o)+' tomorrow.<br>Perfect: I have '+esc(r[3]+o)+'.<br>Continuous: I am '+esc(r[4]+o)+' now.</p>',r[1]+', '+r[2]+', '+r[3]+', '+r[4]+'. I '+r[1]+o+'. I '+r[2]+o+'. I will '+r[1]+o+'.')});
+  secs.push({id:'vb',tab:'words',mode:'verbs',t:'Verb forms (V1, V2, V3, V-ing)',b:v,btn:'Open all verbs'});
+  // SEO vocab
+  var vl=[];VOC.forEach(function(sc,i){if(sc[0].indexOf('Abbrev')!==0)sc[1].forEach(function(w){vl.push(w)})});
+  var vw=pick(vl,5),c='';
+  vw.forEach(function(w){c+=qa('What is '+w[0]+'?','<p style="margin:0 0 4px"><b>English:</b> '+esc(w[2])+'</p>'+hiP(w[1])+(w[3]?'<p style="margin:8px 0 4px"><b>What it does / limits:</b> '+esc(w[3])+'</p>'+hiP(w[4]):'')+(w[5]?'<code class="vf">'+esc(w[5])+'</code>':''),w[0]+'. '+w[2])});
+  secs.push({id:'vc',tab:'vocab',t:'SEO vocabulary',b:c,btn:'Open SEO Vocabulary'});
+  // Tracking
+  var tl=[];TRK.forEach(function(sg){sg.it.forEach(function(x){tl.push([sg,x])})});
+  var tr='';[0,1].forEach(function(k){var p=tl[(di*2+k)%tl.length];tr+=qa(p[1].h+' ('+p[0].n+')','<p style="margin:0 0 4px">'+esc(p[1].t||'')+'</p>'+hiP(p[1].th)+(p[1].c?'<pre class="tpl code">'+esc(p[1].c)+'</pre>':''))});
+  secs.push({id:'tk',tab:'tracking',trk:tl[(di*2)%tl.length][0].k,t:'Tracking with GTM',b:tr,btn:'Open Tracking'});
+  // Interview kit
   var hq=HR[di%HR.length],em=EMAILS[di%EMAILS.length];
-  cards.push({id:'iv',tab:'interview',t:'Interview Kit',b:'<p style="margin:0 0 4px"><b>HR question:</b> '+esc(hq[0])+'</p><p class="hint" style="margin:0 0 6px">Task: answer it out loud for 1 minute, then compare with the model answer.</p><p style="margin:0 0 4px"><b>Email to write:</b> '+esc(em[0])+'</p><p class="hint" style="margin:0">Task: write it in your own words in 5 lines.</p>',btn:'Open Interview Kit'});
-  // 8 speak and write
-  var sp=SPEAK[di%SPEAK.length],wp=WRITEPROMPTS[di%WRITEPROMPTS.length];
-  cards.push({id:'sw',tab:'english',t:'Speak & Write',b:'<p style="margin:0 0 4px"><b>Say 3 times:</b> '+esc(sp)+' <button class="btn sm ghost" data-say="'+esc(sp)+'">Listen</button></p><p style="margin:0 0 4px"><b>Write:</b> '+esc(wp)+'</p>',btn:'Open Speak & Write'});
-  // 9 updates
-  cards.push({id:'up',tab:'updates',t:'Updates',b:'<p style="margin:0">Open one official blog (Google Search Central, Meta for Business or Google Ads) and read one latest post. Write 2 lines about what changed.</p>',btn:'Open Updates'});
-  var dn=planDone(),n=0;cards.forEach(function(c){if(dn[c.id])n++});
-  $('#plan-sub').textContent=n+' of '+cards.length+' tasks done today. Tasks change every day. Tick a task when you finish it.';
-  el.innerHTML=cards.map(function(c){return '<div class="mini'+(dn[c.id]?' done':'')+'" data-plan="'+c.id+'"><h3>'+esc(c.t)+'</h3>'+c.b+'<div class="acts" style="margin-top:8px"><button class="btn sm" data-go-tab="'+c.tab+'"'+(c.seg?' data-go-seg="'+c.seg+'"':'')+(c.mode?' data-go-mode="'+c.mode+'"':'')+(c.trk?' data-go-trk="'+c.trk+'"':'')+'>'+esc(c.btn)+'</button><button class="btn sm ghost" data-plan-done="'+c.id+'" aria-pressed="'+(dn[c.id]?'true':'false')+'">'+(dn[c.id]?'Done':'Mark done')+'</button></div></div>'}).join('');
+  var iv=qa('HR question: '+hq[0],'<pre class="tpl">'+esc(hq[1])+'</pre>',hq[1])+qa('Email to write: '+em[0],'<pre class="tpl">'+esc(em[1])+'</pre>');
+  secs.push({id:'iv',tab:'interview',t:'Interview Kit',b:iv,btn:'Open Interview Kit'});
+  // Speak & Write
+  var cats=Object.keys(PHRASES),cat=cats[di%cats.length],sp=SPEAK[di%SPEAK.length],wp=WRITEPROMPTS[di%WRITEPROMPTS.length],pn=pick(PRON,3);
+  var eql=[];EQ.forEach(function(d,i){if(d[0]!=='_del')eql.push(i)});
+  var sw=qa('Speaking: say this sentence 3 times','<p style="margin:0">'+esc(sp)+'</p>',sp);
+  sw+=qa('Phrases: '+cat,PHRASES[cat].slice(0,4).map(function(x){return '<div class="say"><p>'+esc(x[0])+'<em>'+esc(x[1])+'</em></p><button class="btn sm ghost" data-say="'+esc(x[0])+'">Listen</button></div>'}).join(''));
+  sw+=qa('Pronunciation: '+pn.map(function(w){return w[0]}).join(', '),pn.map(function(w){return '<div class="say"><p><b>'+esc(w[0])+'</b><em>'+esc(w[1])+'</em></p><button class="btn sm ghost" data-say="'+esc(w[0])+'">Listen</button></div>'}).join(''));
+  sw+=qa('Writing task: '+wp,'<p style="margin:0">Tip: '+esc(WRITETIPS[di%WRITETIPS.length])+'</p>');
+  [0,1,2].forEach(function(k){var d=EQ[eql[(di*3+k)%eql.length]];sw+=qa('Interview question: '+d[2],'<p style="margin:0">'+esc(d[3])+'</p>',d[3])});
+  secs.push({id:'sw',tab:'english',t:'Speak & Write',b:sw,btn:'Open Speak & Write'});
+  var dn=planDone(),n=0;secs.forEach(function(x){if(dn[x.id])n++});
+  $('#plan-sub').textContent='First try to answer each one yourself. Then open it to check. '+n+' of '+secs.length+' sections done today. Everything here changes every day.';
+  el.innerHTML=secs.map(function(x){return '<section class="psec'+(dn[x.id]?' done':'')+'"><h3>'+esc(x.t)+'</h3>'+x.b+'<div class="acts" style="margin-top:8px"><button class="btn sm" data-go-tab="'+x.tab+'"'+(x.seg?' data-go-seg="'+x.seg+'"':'')+(x.mode?' data-go-mode="'+x.mode+'"':'')+(x.trk?' data-go-trk="'+x.trk+'"':'')+'>'+esc(x.btn)+'</button><button class="btn sm ghost" data-plan-done="'+x.id+'" aria-pressed="'+(dn[x.id]?'true':'false')+'">'+(dn[x.id]?'Done':'Mark section done')+'</button></div></section>'}).join('');
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-plan-done]');
