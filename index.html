@@ -1949,9 +1949,10 @@ fetch('https://formsubmit.co/ajax/spnegi@gmail.com',{method:'POST',headers:{'Con
 /* ---------- feedback: reviews and testimonials ---------- */
 var REV=[],FB={t:'review'};
 function revStars(n){n=Math.max(1,Math.min(5,Math.round(+n||0)));return '\u2605\u2605\u2605\u2605\u2605'.slice(0,n)+'\u2606\u2606\u2606\u2606\u2606'.slice(0,5-n)}
-function revNorm(a){if(!Array.isArray(a))return[];var o=[];a.forEach(function(x){if(!x||typeof x!=='object')return;var t=x.type==='testimonial'?'testimonial':'review',n=String(x.name||'').trim().slice(0,60),tx=String(x.text||'').trim().slice(0,700),st=Math.round(+x.stars);if(!n||!tx||!(st>=1&&st<=5))return;o.push({type:t,name:n,stars:st,text:tx,city:String(x.city||'').trim().slice(0,50),country:String(x.country||'').trim().slice(0,50),date:/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')?x.date:''})});return o}
+function revNorm(a){if(!Array.isArray(a))return[];var o=[];a.forEach(function(x){if(!x||typeof x!=='object')return;var t=x.type==='testimonial'?'testimonial':'review',n=String(x.name||'').trim().slice(0,60),tx=String(x.text||'').trim().slice(0,700),st=Math.round(+x.stars);if(!n||!tx||!(st>=1&&st<=5))return;o.push({type:t,name:n,stars:st,text:tx,city:String(x.city||'').trim().slice(0,50),country:String(x.country||'').trim().slice(0,50),date:/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2})?([+-]\d{2}:\d{2}|Z)?)?$/.test(x.date||'')?x.date:''})});o.sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});return o}
+function revDt(s){var m=/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(s||'');if(!m)return '';var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],o=(+m[3])+' '+M[+m[2]-1]+' '+m[1];if(m[4]){var hh=+m[4],ap=hh>=12?'PM':'AM';hh=hh%12||12;o+=', '+hh+':'+m[5]+' '+ap+' IST'}return o}
 function revAvg(){if(!REV.length)return 0;return REV.reduce(function(a,r){return a+r.stars},0)/REV.length}
-function revWho(r){return '<b>'+esc(r.name)+'</b>'+((r.city||r.country)?' \u00B7 '+esc([r.city,r.country].filter(Boolean).join(', ')):'')}
+function revWho(r){return '<b>'+esc(r.name)+'</b>'+((r.city||r.country)?' \u00B7 '+esc([r.city,r.country].filter(Boolean).join(', ')):'')+(r.date?' \u00B7 <time datetime="'+esc(r.date)+'">'+esc(revDt(r.date))+'</time>':'')}
 function revCard(r){return '<div class="rvc"><div class="rvs" role="img" aria-label="'+r.stars+' out of 5 stars">'+revStars(r.stars)+'</div><p>'+esc(r.text)+'</p><p class="rvw">'+revWho(r)+'</p></div>'}
 function renderFb(){
   var el=$('#fb-body');if(!el)return;
@@ -2000,7 +2001,7 @@ document.addEventListener('submit',function(e){var f=e.target.closest&&e.target.
   if(v('name').length<2||!(st>=1&&st<=5)||v('text').length<15||!v('city')||!v('country')){o.textContent='Please fill name, stars, review (15+ characters), city and country.';return}
   if(!f.elements.consent.checked){o.textContent='Please tick the permission box.';return}
   b.disabled=true;var lab=b.textContent;b.textContent='Sending...';o.textContent='Sending...';
-  var d=new Date(),iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  var d=new Date(Date.now()+19800000),p2=function(n){return ('0'+n).slice(-2)},iso=d.getUTCFullYear()+'-'+p2(d.getUTCMonth()+1)+'-'+p2(d.getUTCDate())+'T'+p2(d.getUTCHours())+':'+p2(d.getUTCMinutes())+':00+05:30';
   var entry={type:v('type')==='testimonial'?'testimonial':'review',name:v('name'),stars:st,text:v('text'),city:v('city'),country:v('country'),date:iso};
   var data={type:entry.type,name:entry.name,rating:st+' out of 5',review:entry.text,city:entry.city,country:entry.country,json_entry:JSON.stringify(entry),_subject:'New '+entry.type+' ('+st+' stars) from '+entry.name,_template:'table',_captcha:'false',_honey:f.elements._honey.value};
   var done=function(m,good){o.textContent=m;b.disabled=false;b.textContent=lab;if(good)f.reset()};
