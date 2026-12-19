@@ -229,6 +229,21 @@ header.top .stats .chip{font-size:11px;padding:2px 7px;white-space:nowrap}
 .hgrid .htxt{white-space:nowrap}.hgrid .stats{gap:4px!important}
 @media (max-width:520px){.hgrid .htxt{white-space:normal}}
 .gx-lab{flex-basis:100%;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#8a94a6);margin:6px 0 0}
+.sfin{max-width:1100px;grid-template-columns:1.1fr .8fr 1.2fr 1.3fr}.fcopy{max-width:1100px}
+@media (max-width:980px){.sfin{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.sfin{grid-template-columns:1fr}}
+.sfoot .cform select{font:inherit;font-size:13px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:7px 8px;width:100%;min-width:0}
+.sfoot .cform select option{color:#132E48}
+.sfoot .cform .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.sfoot .cform label.ck{display:flex;gap:6px;align-items:flex-start;font-size:11px;color:#B9C7D6;line-height:1.35}
+.sfoot .cform label.ck input{width:auto;margin-top:2px}
+.rvf{display:grid;gap:10px;max-width:640px}.rvf .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rvf label.f{display:grid;gap:4px;font-size:13px;color:var(--muted)}
+.rvf label.ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--muted)}.rvf label.ck input{width:auto;margin-top:3px}
+.rvc{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:8px 0;background:var(--bg)}
+.rvs{color:#C48A12;font-size:18px;letter-spacing:2px}.rvc p{margin:4px 0}.rvw{color:var(--muted);font-size:13px}
+.rvsum{font-weight:600;margin:6px 0 2px}
+@media (max-width:520px){.rvf .two{grid-template-columns:1fr}}
 </style>
 
 </head>
@@ -254,23 +269,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="tabsbar"><div class="hdrin"><button id="menu-btn" type="button" aria-expanded="false" aria-controls="tabs"><span id="menu-name">Menu</span><span aria-hidden="true">&#9776; Menu</span></button><nav class="tabs" role="tablist" id="tabs">
     <button role="tab" data-tab="today">Home</button>
     <button role="tab" data-tab="bank">Question Bank</button>
-    <button role="tab" data-tab="english">Speak &amp; Write</button>
-    <button role="tab" data-tab="grammar">Grammar Lab</button>
     <button role="tab" data-tab="vocab">SEO Vocabulary</button>
-    <button role="tab" data-tab="words">English Words</button>
     <button role="tab" data-tab="tracking">Tracking</button>
     <button role="tab" data-tab="ads">Ads</button>
     <button role="tab" data-tab="market">Marketplace</button>
+    <button role="tab" data-tab="english">Speak &amp; Write</button>
+    <button role="tab" data-tab="grammar">Grammar Lab</button>
+    <button role="tab" data-tab="words">English Words</button>
+    <button role="tab" data-tab="stories">Story Lab</button>
     <button role="tab" data-tab="interview">Interview Kit</button>
     <button role="tab" data-tab="updates">Updates</button>
     <button role="tab" data-tab="progress">Progress</button>
-    <button role="tab" data-tab="stories">Story Lab</button>
+    <button role="tab" data-tab="feedback">Feedback</button>
   </nav></div></div>
 <div class="wrap">
 <main>
 <!-- TODAY -->
 <section id="tab-today" hidden>
   <div class="panel hero"><h1 style="font-size:20px;line-height:1.3;margin:0 0 8px">Master SEO, Digital Marketing &amp; English Grammar. Get Interview Ready.</h1><h2 id="hero-h">Welcome</h2><p class="sub" id="hero-p"></p></div>
+  <div class="panel" id="home-rev" hidden style="margin-top:22px"></div>
   <div class="panel" style="margin-top:22px"><h2>Choose a topic</h2><p class="sub">Tap a topic to open its questions and answers.</p><div class="tiles" id="tiles"></div></div>
   <div class="panel" style="margin-top:22px">
     <div class="row" style="justify-content:space-between">
@@ -360,6 +377,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="panel"><h2>Marketplace: Amazon and Flipkart</h2><p class="sub">How to open a seller account and upload a product on Amazon Seller Central and Flipkart Seller Hub: documents, account steps, every listing field, image sizes, shipping, fees and a day-by-day timeline. Each point has a Hinglish line.</p><div class="gx-chips" id="mk-plat"></div><div id="mk-body"></div></div>
 </section>
 
+<section id="tab-feedback" hidden>
+  <div class="panel"><h2>Feedback: Reviews and Testimonials</h2><p class="sub">What learners say about The Learning Hub. Only name, star rating, review, city and country are shown. To add your own, use the Share a review form at the bottom of the page.</p><div class="gx-chips" id="fb-plat"></div><div id="fb-body"></div></div>
+</section>
+
 <section id="tab-progress" hidden>
   <div class="panel">
     <h2>Your Progress</h2><p class="sub" id="prog-sub"></p>
@@ -382,7 +403,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <footer class="sfoot" id="contact"><div class="sfin">
   <div class="fcol"><img class="flogo" id="flogo" alt="Satyapal logo"><p class="fbrand"><b>The Learning Hub</b><span>Learn. Practice. Grow. Repeat.</span></p><p class="fdesc">Practical SEO, digital marketing and English practice for job interviews. Real questions, grammar, vocabulary and tracking guides in English and Hinglish.</p></div>
   <div class="fcol"><h3>Categories</h3><ul class="flinks">
-    <li><a href="#bank">Question Bank</a></li><li><a href="#english">Speak &amp; Write</a></li><li><a href="#grammar">Grammar Lab</a></li><li><a href="#vocab">SEO Vocabulary</a></li><li><a href="#words">English Words</a></li><li><a href="#tracking">Tracking (GTM)</a></li><li><a href="#interview">Interview Kit</a></li><li><a href="#updates">Updates</a></li><li><a href="#stories">Story Lab</a></li><li><a href="#ads">Ads</a></li></ul></div>
+    <li><a href="#bank">Question Bank</a></li><li><a href="#vocab">SEO Vocabulary</a></li><li><a href="#tracking">Tracking (GTM)</a></li><li><a href="#ads">Ads</a></li><li><a href="#market">Marketplace</a></li><li><a href="#english">Speak &amp; Write</a></li><li><a href="#grammar">Grammar Lab</a></li><li><a href="#words">English Words</a></li><li><a href="#stories">Story Lab</a></li><li><a href="#interview">Interview Kit</a></li><li><a href="#updates">Updates</a></li><li><a href="#feedback">Feedback</a></li></ul></div>
   <div class="fcol"><h3>Quick message</h3>
   <form class="cform" id="cform" autocomplete="on" novalidate>
     <input id="cf-name" name="name" type="text" required maxlength="80" autocomplete="name" placeholder="Name *" aria-label="Name (required)">
@@ -393,6 +414,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <button class="fbtn" id="cf-send" type="submit">Send</button>
     <p class="fnote" id="cf-msg-out" role="status"><span class="req">*</span> all fields are required</p>
   </form></div>
+  <div class="fcol"><h3>Share a review</h3><div id="rv-foot"></div></div>
 </div><p class="fcopy">&copy; Satyapal Learning Hub &middot; coach.zivraw.com</p></footer>
 <div class="toast" id="toast" hidden></div>
 
@@ -834,8 +856,9 @@ function renderWords(){
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-ewm]');if(b){EWS.mode=b.dataset.ewm;EWS.g=0;EWS.q='';renderWords();return}b=e.target.closest('[data-ewg]');if(b){EWS.g=+b.dataset.ewg;EWS.q='';renderWords()}});
 document.addEventListener('input',function(e){if(e.target.id==='ew-q'){EWS.q=e.target.value;var p=e.target.selectionStart;renderWords();var i=$('#ew-q');i.focus();i.setSelectionRange(p,p)}});
-var TABS=['today','bank','english','grammar','vocab','words','tracking','interview','updates','progress','stories','ads','market'];
+var TABS=['today','bank','english','grammar','vocab','words','tracking','interview','updates','progress','stories','ads','market','feedback'];
 function showTab(name){
+  if(name==='reviews'||name==='testimonials'){FB.t=name==='reviews'?'review':'testimonial';name='feedback'}
   if(name==='otherads')name='compare';if(APLAT.some(function(p){return p[0]===name})){AS.p=name;name='ads'}
   if(TABS.indexOf(name)<0)name='today';
   TABS.forEach(function(t){$('#tab-'+t).hidden=(t!==name)});
@@ -851,6 +874,7 @@ function showTab(name){
   if(name==='stories')renderStories();
   if(name==='ads')renderAds();
   if(name==='market')renderMk();
+  if(name==='feedback')renderFb();
   var sb=document.querySelector('#tabs button[aria-selected="true"]');if(sb)$('#menu-name').textContent=sb.textContent;
   window.scrollTo(0,0);
 }
@@ -1088,11 +1112,14 @@ function renderMk(){
 }
 document.addEventListener('click',function(e){var b=e.target.closest('[data-mk-k]');if(b){MS.k[MS.p]=b.dataset.mkK;renderMk();window.scrollTo(0,0);return}b=e.target.closest('[data-mk-p]');if(b){MS.p=b.dataset.mkP;renderMk();window.scrollTo(0,0)}});
 function renderTiles(){
-  var h=Object.keys(SUBJECTS).map(function(k){
-    var n=0;D.forEach(function(d){if(TSUB[d.t]===k)n++});
-    return '<button class="tile" style="--tc:'+SUBCOL[k]+'" data-sub="'+k+'"><span class="ic">'+esc(SUBJECTS[k].split(' ').map(function(w){return w[0]}).join('').toUpperCase())+'</span><b>'+esc(SUBJECTS[k])+'</b><span>'+n+' questions</span></button>';
-  }).join('');
-  h+=[['english','Speak & Write','Interview answers, phrases, writing','#2F6B3F'],['grammar','Grammar Lab','Tenses and modals','#7A4B1E'],['words','English Words','Verb forms and daily sentences','#8A5A2B'],['tracking','Tracking (GTM)','Pixels and events, step by step','#2B6A5C'],['vocab','SEO Vocabulary','594 terms, formulas, AI tools','#5B4B8A'],['interview','Interview Kit','HR and emails','#7A2E4D'],['updates','Updates','Official blogs and news','#2B5A7A'],['stories','Story Lab','4 long stories: grammar and SEO 0 to top 3','#8A3B2E'],['ads','Ads','Meta, Google and other ads: full guides','#1F5FA8'],['market','Marketplace','Amazon and Flipkart seller account and listing guide','#9A5B12']].map(function(x){return '<button class="tile" style="--tc:'+x[3]+'" data-go="'+x[0]+'"><span class="ic">GO</span><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'}).join('');
+  var sub=function(k){var n=0;D.forEach(function(d){if(TSUB[d.t]===k)n++});
+    return '<button class="tile" style="--tc:'+SUBCOL[k]+'" data-sub="'+k+'"><span class="ic">'+esc(SUBJECTS[k].split(' ').map(function(w){return w[0]}).join('').toUpperCase())+'</span><b>'+esc(SUBJECTS[k])+'</b><span>'+n+' questions</span></button>'};
+  var go=function(x){return '<button class="tile" style="--tc:'+x[3]+'" data-go="'+x[0]+'"><span class="ic">GO</span><b>'+x[1]+'</b><span>'+x[2]+'</span></button>'};
+  var h=['seo','social','dm'].map(sub).join('');
+  h+=go(['vocab','SEO Vocabulary','594 terms, formulas, AI tools','#5B4B8A'])+go(['tracking','Tracking (GTM)','Pixels and events, step by step','#2B6A5C']);
+  h+=['meta','gads'].map(sub).join('');
+  h+=go(['ads','Ads','Meta, Google and 14 more platforms: full guides','#1F5FA8'])+go(['market','Marketplace','Amazon and Flipkart seller account and listing guide','#9A5B12']);
+  h+=[['english','Speak & Write','Interview answers, phrases, writing','#2F6B3F'],['grammar','Grammar Lab','Tenses and modals','#7A4B1E'],['words','English Words','Verb forms and daily sentences','#8A5A2B'],['stories','Story Lab','4 long stories: grammar and SEO 0 to top 3','#8A3B2E'],['interview','Interview Kit','HR and emails','#7A2E4D'],['updates','Updates','Official blogs and news','#2B5A7A'],['feedback','Feedback','Reviews and testimonials from learners','#2F6B3F']].map(go).join('');
   $('#tiles').innerHTML=h;
 }
 $('#tiles').addEventListener('click',function(e){var b=e.target.closest('button.tile');if(!b)return;if(b.dataset.sub){S.bsub=b.dataset.sub;S.btopic='all';save();location.hash='bank';if($('#tab-bank').hidden===false)renderBank(true)}else location.hash=b.dataset.go});
@@ -1891,6 +1918,73 @@ var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function
 fetch('https://formsubmit.co/ajax/spnegi@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
 .then(function(r){return r.json()}).then(function(j){clearTimeout(tm);if(j&&(j.success===true||j.success==='true'))done('Thank you. Your message was sent.',true);else done((j&&j.message)||'Could not send. Please try again.',false)})
 .catch(function(){clearTimeout(tm);done('Could not send. Check your internet and try again.',false)})})})();
+
+/* ---------- feedback: reviews and testimonials ---------- */
+var REV=[],FB={t:'review'};
+function revStars(n){n=Math.max(1,Math.min(5,Math.round(+n||0)));return '\u2605\u2605\u2605\u2605\u2605'.slice(0,n)+'\u2606\u2606\u2606\u2606\u2606'.slice(0,5-n)}
+function revNorm(a){if(!Array.isArray(a))return[];var o=[];a.forEach(function(x){if(!x||typeof x!=='object')return;var t=x.type==='testimonial'?'testimonial':'review',n=String(x.name||'').trim().slice(0,60),tx=String(x.text||'').trim().slice(0,700),st=Math.round(+x.stars);if(!n||!tx||!(st>=1&&st<=5))return;o.push({type:t,name:n,stars:st,text:tx,city:String(x.city||'').trim().slice(0,50),country:String(x.country||'').trim().slice(0,50),date:/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')?x.date:''})});return o}
+function revAvg(){if(!REV.length)return 0;return REV.reduce(function(a,r){return a+r.stars},0)/REV.length}
+function revWho(r){return '<b>'+esc(r.name)+'</b>'+((r.city||r.country)?' \u00B7 '+esc([r.city,r.country].filter(Boolean).join(', ')):'')}
+function revCard(r){return '<div class="rvc"><div class="rvs" role="img" aria-label="'+r.stars+' out of 5 stars">'+revStars(r.stars)+'</div><p>'+esc(r.text)+'</p><p class="rvw">'+revWho(r)+'</p></div>'}
+function renderFb(){
+  var el=$('#fb-body');if(!el)return;
+  var cr=REV.filter(function(r){return r.type==='review'}).length,ct=REV.length-cr;
+  $('#fb-plat').innerHTML=[['review','Reviews ('+cr+')'],['testimonial','Testimonials ('+ct+')']].map(function(p){return '<button class="btn sm ghost" data-fb-t="'+p[0]+'" aria-pressed="'+(FB.t===p[0]?'true':'false')+'">'+p[1]+'</button>'}).join('');
+  var list=REV.filter(function(r){return r.type===FB.t});
+  var h='';
+  if(REV.length)h+='<p class="rvsum">'+revStars(revAvg())+' '+revAvg().toFixed(1)+' out of 5 from '+REV.length+' '+(REV.length===1?'rating':'ratings')+'</p>';
+  h+=list.length?list.map(revCard).join(''):'<p class="hint">No '+(FB.t==='review'?'reviews':'testimonials')+' yet. Be the first: use the Share a review form at the bottom of the page.</p>';
+  el.innerHTML=h;
+}
+function renderHomeRev(){
+  var el=$('#home-rev');if(!el)return;
+  if(!REV.length){el.hidden=true;el.innerHTML='';return}
+  var top=REV.slice().sort(function(a,b){return b.stars-a.stars||(b.date||'').localeCompare(a.date||'')}).slice(0,3);
+  el.hidden=false;
+  el.innerHTML='<h2>What learners say</h2><p class="rvsum">'+revStars(revAvg())+' '+revAvg().toFixed(1)+' out of 5 from '+REV.length+' '+(REV.length===1?'rating':'ratings')+'</p>'+top.map(revCard).join('')+'<p><button class="btn sm ghost" data-go-tab="feedback">Read all feedback</button> <button class="btn sm" data-scroll-rv>Write a review</button></p>';
+}
+function injectLd(){
+  var old=document.getElementById('ld-reviews');if(old)old.remove();
+  if(!REV.length)return;
+  var rv=REV.slice(0,20).map(function(r){var o={"@type":"Review","author":{"@type":"Person","name":r.name},"reviewRating":{"@type":"Rating","ratingValue":r.stars,"bestRating":5,"worstRating":1},"reviewBody":r.text};if(r.date)o.datePublished=r.date;return o});
+  var d={"@context":"https://schema.org","@type":"WebApplication","name":"The Learning Hub","url":"https://coach.zivraw.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":revAvg().toFixed(1),"reviewCount":REV.length,"bestRating":5,"worstRating":1},"review":rv};
+  var sc=document.createElement('script');sc.type='application/ld+json';sc.id='ld-reviews';sc.textContent=JSON.stringify(d);document.head.appendChild(sc);
+}
+function rvForm(p,compact){
+  var sel='<select name="type" id="'+p+'-type" aria-label="Type"><option value="review">Review</option><option value="testimonial">Testimonial</option></select>';
+  var st='<select name="stars" id="'+p+'-stars" required aria-label="Star rating"><option value="">Star rating *</option><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2">2 stars</option><option value="1">1 star</option></select>';
+  var nm='<input type="text" name="name" id="'+p+'-name" required maxlength="60" autocomplete="name" placeholder="Your name *" aria-label="Your name">';
+  var ci='<input type="text" name="city" id="'+p+'-city" required maxlength="50" autocomplete="address-level2" placeholder="City *" aria-label="City"><input type="text" name="country" id="'+p+'-country" required maxlength="50" autocomplete="country-name" placeholder="Country *" aria-label="Country">';
+  var tx='<textarea name="text" id="'+p+'-text" required minlength="15" maxlength="600" rows="'+(compact?2:4)+'" placeholder="Your review * (15 to 600 characters)" aria-label="Your review"></textarea>';
+  var ck='<label class="ck"><input type="checkbox" name="consent" id="'+p+'-consent"><span>I agree that my name, city, country, stars and review may be shown publicly.</span></label>';
+  var hp='<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none">';
+  var btn='<button class="'+(compact?'fbtn':'btn')+'" type="submit">Send</button><p class="'+(compact?'fnote':'hint')+'" role="status" data-rvout></p>';
+  if(compact)return '<form class="cform rvform" data-p="'+p+'" novalidate>'+sel+st+nm+'<div class="two">'+ci+'</div>'+tx+ck+hp+btn+'</form>';
+  var P=function(l,inner){return '<label class="f">'+l+inner+'</label>'};
+  var fst=st.replace('<option value="">Star rating *</option>','<option value="">Choose</option>');
+  var fnm=nm.replace(' placeholder="Your name *"',''),fc='<input type="text" name="city" id="'+p+'-city" required maxlength="50" autocomplete="address-level2">',fco='<input type="text" name="country" id="'+p+'-country" required maxlength="50" autocomplete="country-name">';
+  var ftx=tx.replace(/ placeholder="[^"]*"/,'');
+  return '<form class="rvf rvform" data-p="'+p+'" novalidate><div class="two">'+P('Type',sel)+P('Star rating *',fst)+'</div>'+P('Your name *',fnm)+'<div class="two">'+P('City *',fc)+P('Country *',fco)+'</div>'+P('Your review * (15 to 600 characters)',ftx)+ck+hp+'<div>'+btn+'</div></form>';
+}
+document.addEventListener('submit',function(e){var f=e.target.closest&&e.target.closest('form.rvform');if(!f)return;e.preventDefault();
+  var o=f.querySelector('[data-rvout]'),b=f.querySelector('button[type=submit]');if(b.disabled)return;
+  var v=function(n){var x=f.elements[n];return x?String(x.value||'').trim():''};
+  var st=+v('stars');
+  if(v('name').length<2||!(st>=1&&st<=5)||v('text').length<15||!v('city')||!v('country')){o.textContent='Please fill name, stars, review (15+ characters), city and country.';return}
+  if(!f.elements.consent.checked){o.textContent='Please tick the permission box.';return}
+  b.disabled=true;var lab=b.textContent;b.textContent='Sending...';o.textContent='Sending...';
+  var d=new Date(),iso=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  var entry={type:v('type')==='testimonial'?'testimonial':'review',name:v('name'),stars:st,text:v('text'),city:v('city'),country:v('country'),date:iso};
+  var data={type:entry.type,name:entry.name,rating:st+' out of 5',review:entry.text,city:entry.city,country:entry.country,json_entry:JSON.stringify(entry),_subject:'New '+entry.type+' ('+st+' stars) from '+entry.name,_template:'table',_captcha:'false',_honey:f.elements._honey.value};
+  var done=function(m,good){o.textContent=m;b.disabled=false;b.textContent=lab;if(good)f.reset()};
+  var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},12000);
+  fetch('https://formsubmit.co/ajax/spnegi@gmail.com',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data),signal:ctl?ctl.signal:undefined})
+  .then(function(r){return r.json()}).then(function(j){clearTimeout(tm);if(j&&(j.success===true||j.success==='true'))done('Thank you! Your '+entry.type+' was sent. It will appear after approval.',true);else done((j&&j.message)||'Could not send. Please try again.',false)})
+  .catch(function(){clearTimeout(tm);done('Could not send. Check your internet and try again.',false)})});
+document.addEventListener('click',function(e){if(e.target.closest('[data-scroll-rv]')){var t=document.getElementById('rv-foot');if(t)t.scrollIntoView({block:'center'});return}var b=e.target.closest('[data-fb-t]');if(b){FB.t=b.dataset.fbT;renderFb()}});
+document.addEventListener('change',function(e){if(e.target.name==='type')e.target.dataset.touched='1'});
+(function(){var b=$('#rv-foot');if(b)b.innerHTML=rvForm('rvf',true);renderFb();
+fetch('reviews.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():[]}).then(function(j){REV=revNorm(j)}).catch(function(){REV=[]}).then(function(){renderFb();renderHomeRev();injectLd()})})();
 showTab(location.hash.slice(1)||'today');
 updateStats();
 </script>
